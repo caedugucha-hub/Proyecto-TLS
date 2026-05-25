@@ -1,0 +1,27 @@
+networks:
+  tls-net:
+    driver: bridge
+
+services:
+  servidor:
+    build: ./servidor
+    container_name: tls-servidor
+    networks:
+      - tls-net
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "4433:4433"
+
+  cliente:
+    build: ./cliente
+    container_name: tls-cliente
+    networks:
+      - tls-net
+    volumes:
+      - ./certs:/certs:ro
+      - ./resultados:/resultados
+    depends_on:
+      - servidor
+    cpus: "0.05"
+    mem_limit: 64m
